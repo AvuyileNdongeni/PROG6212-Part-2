@@ -1,0 +1,29 @@
+@model ContractMonthlyClaim.Models.Claim
+@{
+    Layout = "_Layout";
+}
+<h2>Claim Details - @Model.ClaimID</h2>
+<p>Status: @Model.Status</p>
+<p>Period: @Model.PeriodStart.ToShortDateString() - @Model.PeriodEnd.ToShortDateString()</p>
+<p>Amount: @Model.Amount.ToString("C")</p>
+
+<h3>Attachments</h3>
+<ul>
+@foreach(var a in Model.Attachments ?? new List<ContractMonthlyClaim.Models.Attachment>()) {
+    <li><a href="/@a.FilePath" target="_blank">@a.FileName</a></li>
+}
+</ul>
+
+<h3>Actions (Prototype: no authentication)</h3>
+<form method="post" asp-action="Approve">
+    <input type="hidden" name="id" value="@Model.ClaimID" />
+    <button name="role" value="PC" type="submit">Approve as PC</button>
+    <button name="role" value="AM" type="submit">Approve as AM</button>
+</form>
+
+<h3>Approval Log</h3>
+<ul>
+@foreach(var l in Model.ApprovalLogs ?? new List<ContractMonthlyClaim.Models.ApprovalLog>()) {
+    <li>@l.ActionDate.ToShortDateString() - @l.Action</li>
+}
+</ul>
